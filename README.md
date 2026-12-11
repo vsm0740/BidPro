@@ -49,10 +49,3 @@ BidPro/
 
 ## Note
 This is an internship/project demonstration. Bid data is stored locally in the browser and is not shared between different users or devices.
-
-## Developed By
-**Batch – 6**
-
-- M. Prasanna
-- N. Amulya
-- S. M. Vaishnavi
