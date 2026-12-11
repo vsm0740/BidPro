@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidPro - Bid History</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">B</span>
+            <span>Bid<span class="brand-light">Pro</span></span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+            <a href="place-bid.html" class="nav-link">
+                <span class="nav-icon">＋</span> Place Bid
+            </a>
+            <a href="bid-listing.html" class="nav-link">
+                <span class="nav-icon">▤</span> Bid Listing
+            </a>
+            <a href="bid-tracking.html" class="nav-link">
+                <span class="nav-icon">◎</span> Bid Tracking
+            </a>
+            <a href="bid-history.html" class="nav-link active">
+                <span class="nav-icon">◷</span> Bid History
+            </a>
+        </nav>
+
+        <p class="sidebar-label tools-label">ANALYSIS</p>
+
+        <nav class="side-nav">
+            <a href="bid-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Bid Analytics
+            </a>
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▧</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Need help?</strong>
+                <p>Have questions? Our support team is here to help.</p>
+                <button class="support-link" onclick="openSupport()">
+                    Contact Support →
+                </button>
+            </div>
+
+            <a href="#" class="nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"
+         onclick="closeMenu()"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="openMenu()">☰</button>
+                <div>
+                    <p class="eyebrow">BIDPRO WORKSPACE</p>
+                    <h1>Bid History</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-chip">
+                    <span>▦</span>
+                    <span>Past Activities</span>
+                </div>
+
+                <button class="icon-button notification-button"
+                        aria-label="Notifications">♧<i></i></button>
+
+                <div class="profile">
+                    <div class="avatar">G</div>
+                    <div class="profile-info">
+                        <strong>Guest User</strong>
+                        <span>Guest Account</span>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Bid History</h1>
+                    <p>View and review your previous bidding activities.</p>
+                </div>
+                <a href="place-bid.html" class="tracking-primary-btn">
+                    + Place New Bid
+                </a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="tracking-stats">
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">▤</div>
+                    <div>
+                        <p>Total Bids</p>
+                        <h2>128</h2>
+                        <small>All recorded bids</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">✓</div>
+                    <div>
+                        <p>Won Bids</p>
+                        <h2>48</h2>
+                        <small>Successfully won</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">✕</div>
+                    <div>
+                        <p>Lost Bids</p>
+                        <h2>52</h2>
+                        <small>Unsuccessful bids</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">₹</div>
+                    <div>
+                        <p>Total Bid Value</p>
+                        <h2>₹8.5L</h2>
+                        <small>Overall bid amount</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HISTORY TABLE -->
+            <div class="tracking-table-card">
+
+                <div class="tracking-table-heading">
+                    <div>
+                        <h2>Previous Bidding Activities</h2>
+                        <p>Complete record of your past bids</p>
+                    </div>
+                    <span id="resultCount">Showing 5 records</span>
+                </div>
+
+                <div class="tracking-filters">
+
+                    <div class="tracking-search">
+                        <span>⌕</span>
+                        <input type="text" id="historySearch"
+                               placeholder="Search by item name or bid ID...">
+                    </div>
+
+                    <select id="historyStatus">
+                        <option value="all">All Status</option>
+                        <option value="won">Won</option>
+                        <option value="lost">Lost</option>
+                        <option value="outbid">Outbid</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="tracking-table" id="historyTable">
+
+                        <thead>
+                            <tr>
+                                <th>BID ID</th>
+                                <th>ITEM NAME</th>
+                                <th>CATEGORY</th>
+                                <th>YOUR BID</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+
+                            <tr>
+                                <td>BP1001</td>
+                                <td><strong>Laptop Package</strong></td>
+                                <td>Electronics</td>
+                                <td>₹45,000</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="tracking-status won">Won</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>BP1002</td>
+                                <td><strong>DSLR Camera</strong></td>
+                                <td>Photography</td>
+                                <td>₹28,500</td>
+                                <td>06 Dec 2026</td>
+                                <td><span class="tracking-status outbid">Outbid</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>BP1003</td>
+                                <td><strong>Office Furniture</strong></td>
+                                <td>Furniture</td>
+                                <td>₹16,000</td>
+                                <td>03 Dec 2026</td>
+                                <td><span class="tracking-status lost">Lost</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>BP1004</td>
+                                <td><strong>Smart Watch</strong></td>
+                                <td>Accessories</td>
+                                <td>₹12,000</td>
+                                <td>29 Nov 2026</td>
+                                <td><span class="tracking-status won">Won</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>BP1005</td>
+                                <td><strong>Printer Set</strong></td>
+                                <td>Electronics</td>
+                                <td>₹9,500</td>
+                                <td>25 Nov 2026</td>
+                                <td><span class="tracking-status lost">Lost</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="tracking-no-results" id="noResults"
+                         style="display:none;">
+                        No matching bid records found.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tracking-info-card">
+                <h2>About Bid History</h2>
+
+                <div class="tracking-status-info">
+
+                    <div>
+                        <span class="tracking-status won">Won</span>
+                        <p>Your bid was successful and you won the auction.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status lost">Lost</span>
+                        <p>The auction ended and another bidder won.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status outbid">Outbid</span>
+                        <p>Another bidder placed a higher bid than yours.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status pending">Pending</span>
+                        <p>Your bid is still awaiting a final result.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <footer class="footer">
+                <span>© 2026 BidPro. All rights reserved.</span>
+                <span>Smart Bidding. Better Decisions.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- SUPPORT POPUP -->
+<div class="support-overlay" id="supportOverlay"
+     onclick="closeSupportOutside(event)">
+
+    <div class="support-modal">
+        <button class="support-close" onclick="closeSupport()">×</button>
+
+        <div class="help-icon">?</div>
+        <h2>How can we help you?</h2>
+        <p>Find answers to common questions about using BidPro.</p>
+
+        <div class="faq-item">
+            <strong>Where can I see my previous bids?</strong>
+            <p>You can view your previous bidding activities on this page.</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>What does Won mean?</strong>
+            <p>It means your bid was successful in the auction.</p>
+        </div>
+
+        <div class="support-contact">
+            <strong>Still need assistance?</strong>
+            <p>Contact the BidPro support team for further help.</p>
+            <button class="primary-button" onclick="showSupportMessage()">
+                Contact Support
+            </button>
+            <p id="supportMessage" style="display:none;">
+                Thank you for reaching out! Support contact will be available soon.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openMenu() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebarOverlay").classList.add("show");
+    }
+
+    function closeMenu() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("show");
+    }
+
+    function openSupport() {
+        document.getElementById("supportOverlay").classList.add("show");
+    }
+
+    function closeSupport() {
+        document.getElementById("supportOverlay").classList.remove("show");
+    }
+
+    function closeSupportOutside(event) {
+        if (event.target.id === "supportOverlay") {
+            closeSupport();
+        }
+    }
+
+    function showSupportMessage() {
+        document.getElementById("supportMessage").style.display = "block";
+    }
+
+    // Search and status filter
+    const searchInput = document.getElementById("historySearch");
+    const statusFilter = document.getElementById("historyStatus");
+    const tableRows = document.querySelectorAll("#historyTable tbody tr");
+
+    function filterHistory() {
+        const searchText = searchInput.value.toLowerCase();
+        const selectedStatus = statusFilter.value;
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+            const rowText = row.innerText.toLowerCase();
+            const status = row.querySelector(".tracking-status")
+                .innerText.toLowerCase();
+
+            const matchesSearch = rowText.includes(searchText);
+            const matchesStatus =
+                selectedStatus === "all" || status === selectedStatus;
+
+            if (matchesSearch && matchesStatus) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        document.getElementById("resultCount").innerText =
+            "Showing " + visibleCount + " records";
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterHistory);
+    statusFilter.addEventListener("change", filterHistory);
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

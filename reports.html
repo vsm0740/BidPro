@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | BidPro</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            border: 1px solid #dce9e1;
+            background: white;
+            color: #047857;
+            border-radius: 7px;
+            padding: 10px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #e8efeb;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .report-card .report-icon {
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .report-card h3 {
+            font-size: 13px;
+            margin: 0 0 7px;
+        }
+
+        .report-card p {
+            color: #78847e;
+            font-size: 11px;
+            line-height: 1.6;
+            margin: 0 0 15px;
+        }
+
+        .report-card button {
+            border: 0;
+            background: #ecfdf5;
+            color: #047857;
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .report-filter {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .report-filter select {
+            border: 1px solid #e8efeb;
+            padding: 9px 12px;
+            border-radius: 6px;
+            background: white;
+            color: #65716a;
+            font-size: 11px;
+        }
+
+        @media(max-width: 900px) {
+            .report-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .sidebar, .topbar, .report-actions,
+            .report-card button, .footer {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .page-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-mark">B</span>
+            <span>Bid<span class="brand-light">Pro</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="place-bid.html" class="nav-link">
+                <span class="nav-icon">＋</span> Place Bid
+            </a>
+
+            <a href="bid-listing.html" class="nav-link">
+                <span class="nav-icon">☷</span> Bid Listing
+            </a>
+
+            <a href="bid-tracking.html" class="nav-link">
+                <span class="nav-icon">◎</span> Bid Tracking
+            </a>
+
+            <a href="bid-history.html" class="nav-link">
+                <span class="nav-icon">◷</span> Bid History
+            </a>
+
+            <a href="bid-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span> Bid Analytics
+            </a>
+
+            <a href="reports.html" class="nav-link active">
+                <span class="nav-icon">▤</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Need help?</strong>
+                <p>Have questions? Our support team is here to help.</p>
+                <button class="support-link" onclick="openSupport()">
+                    Contact Support →
+                </button>
+            </div>
+
+            <a href="#" class="nav-link logout-link">
+                <span class="nav-icon">↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"
+         onclick="closeMenu()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <div>
+                    <p class="eyebrow">BID MANAGEMENT</p>
+                    <h1>Reports</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-chip">
+                    <span>▦</span>
+                    <span>Reports Overview</span>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">G</div>
+                    <div class="profile-info">
+                        <strong>Guest User</strong>
+                        <span>Demo Account</span>
+                    </div>
+                    <span class="profile-arrow">⌄</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="welcome-row">
+                <div>
+                    <h2>Reports Overview</h2>
+                    <p>View and manage your bidding reports in one place.</p>
+                </div>
+
+                <div class="report-actions">
+                    <button class="secondary-button" onclick="window.print()">
+                        Print Report
+                    </button>
+                    <button class="primary-button" onclick="downloadReport()">
+                        ↓ Download CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon green-icon">▤</span>
+                        <span class="stat-trend neutral">Overview</span>
+                    </div>
+                    <p class="stat-label">Total Bids</p>
+                    <h3>128</h3>
+                    <p class="stat-foot">Sample report data</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon mint-icon">✓</span>
+                        <span class="stat-trend positive">Completed</span>
+                    </div>
+                    <p class="stat-label">Successful Bids</p>
+                    <h3>48</h3>
+                    <p class="stat-foot">Sample report data</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon gold-icon">₹</span>
+                        <span class="stat-trend neutral">Overview</span>
+                    </div>
+                    <p class="stat-label">Total Bid Value</p>
+                    <h3>₹8.5L</h3>
+                    <p class="stat-foot">Sample report data</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon purple-icon">◷</span>
+                        <span class="stat-trend neutral">Overview</span>
+                    </div>
+                    <p class="stat-label">Pending Bids</p>
+                    <h3>24</h3>
+                    <p class="stat-foot">Sample report data</p>
+                </div>
+
+            </div>
+
+            <!-- REPORT CATEGORIES -->
+            <div class="panel" style="margin-bottom:18px;">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Available Reports</h3>
+                        <p>Explore different types of bidding reports.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-grid">
+
+                <div class="report-card">
+                    <div class="report-icon">📊</div>
+                    <h3>Bid Summary Report</h3>
+                    <p>View an overview of total bids, successful bids and pending bids.</p>
+                    <button onclick="showReport('Bid Summary Report')">
+                        View Report →
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">💰</div>
+                    <h3>Financial Report</h3>
+                    <p>Review bid amounts and the overall value of bidding activities.</p>
+                    <button onclick="showReport('Financial Report')">
+                        View Report →
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">📋</div>
+                    <h3>Bid Activity Report</h3>
+                    <p>Check bidding activity, dates and the current status of bids.</p>
+                    <button onclick="showReport('Bid Activity Report')">
+                        View Report →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- REPORT TABLE -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Report Records</h3>
+                        <p>Sample bidding report records.</p>
+                    </div>
+                </div>
+
+                <div class="report-filter">
+                    <select id="statusFilter" onchange="filterReports()">
+                        <option value="all">All Status</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table id="reportTable">
+                        <thead>
+                            <tr>
+                                <th>REPORT ID</th>
+                                <th>REPORT NAME</th>
+                                <th>DATE</th>
+                                <th>BID VALUE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportsTableBody">
+                            <tr>
+                                <td>RPT001</td>
+                                <td>Office Equipment</td>
+                                <td>10 Dec 2026</td>
+                                <td>₹45,000</td>
+                                <td><span class="status-pill winning">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT002</td>
+                                <td>Computer Accessories</td>
+                                <td>08 Dec 2026</td>
+                                <td>₹28,000</td>
+                                <td><span class="status-pill pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT003</td>
+                                <td>Office Furniture</td>
+                                <td>05 Dec 2026</td>
+                                <td>₹62,000</td>
+                                <td><span class="status-pill outbid">Cancelled</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>RPT004</td>
+                                <td>Networking Devices</td>
+                                <td>02 Dec 2026</td>
+                                <td>₹35,000</td>
+                                <td><span class="status-pill winning">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                <span>© 2026 BidPro. All rights reserved.</span>
+                <span>Smart Bidding Management</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- SUPPORT POPUP -->
+<div class="support-overlay" id="supportOverlay">
+    <div class="support-modal">
+        <button class="support-close" onclick="closeSupport()">×</button>
+        <h3>How can we help?</h3>
+        <p>Welcome to BidPro Support.</p>
+
+        <div class="faq-item">
+            <strong>How can I place a bid?</strong>
+            <p>Open Place Bid from the sidebar and enter your bid details.</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>Where can I check my bids?</strong>
+            <p>Visit Bid Tracking or Bid History to view bid information.</p>
+        </div>
+
+        <div class="support-contact">
+            For further assistance, please contact the support team.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile menu
+    function toggleMenu() {
+        document.querySelector(".sidebar").classList.toggle("open");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+    }
+
+    function closeMenu() {
+        document.querySelector(".sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("show");
+    }
+
+    // Support popup
+    function openSupport() {
+        document.getElementById("supportOverlay").classList.add("show");
+    }
+
+    function closeSupport() {
+        document.getElementById("supportOverlay").classList.remove("show");
+    }
+
+    // Report status filter
+    function filterReports() {
+        const selected = document.getElementById("statusFilter").value;
+        const rows = document.querySelectorAll("#reportTable tbody tr");
+
+        rows.forEach(row => {
+            const status = row.cells[4].innerText.trim();
+            row.style.display =
+                selected === "all" || status === selected ? "" : "none";
+        });
+    }
+
+    // Report category message
+    function showReport(name) {
+        alert(name + " selected. Detailed report data will be connected later.");
+    }
+
+    // Download sample report as CSV
+    function downloadReport() {
+        const rows = [
+            ["Report ID", "Report Name", "Date", "Bid Value", "Status"],
+            ["RPT001", "Office Equipment", "10 Dec 2026", "45000", "Completed"],
+            ["RPT002", "Computer Accessories", "08 Dec 2026", "28000", "Pending"],
+            ["RPT003", "Office Furniture", "05 Dec 2026", "62000", "Cancelled"],
+            ["RPT004", "Networking Devices", "02 Dec 2026", "35000", "Completed"]
+        ];
+
+        const csv = rows.map(row => row.join(",")).join("\n");
+        const file = new Blob([csv], { type: "text/csv" });
+        const link = document.createElement("a");
+
+        link.href = URL.createObjectURL(file);
+        link.download = "BidPro-Report.csv";
+        link.click();
+
+        URL.revokeObjectURL(link.href);
+    }
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

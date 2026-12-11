@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid Listing | BidPro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <h2>BidPro</h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html" class="menu-link"><span>▦</span> Dashboard</a>
+            <a href="place-bid.html" class="menu-link"><span>＋</span> Place Bid</a>
+            <a href="bid-listing.html" class="menu-link active"><span>☷</span> Bid Listing</a>
+            <a href="bid-tracking.html" class="menu-link"><span>◷</span> Bid Tracking</a>
+            <a href="bid-history.html" class="menu-link"><span>◴</span> Bid History</a>
+            <a href="bid-analytics.html" class="menu-link"><span>▥</span> Bid Analytics</a>
+            <a href="reports.html" class="menu-link"><span>▤</span> Reports</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h3>Need Help?</h3>
+                <p>Our support team is here to help you.</p>
+                <a href="index.html">Contact support →</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h2>Bid Listing</h2>
+                    <p>Explore and find available bidding opportunities.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+                <div class="notification-icon">♧</div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">G</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>BidPro Member</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Available Bids</h1>
+                    <p>Browse available items and participate in bidding.</p>
+                </div>
+                <a href="place-bid.html" class="listing-primary-btn">+ Place a Bid</a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="listing-stats">
+
+                <div class="listing-stat-card">
+                    <div class="listing-stat-icon">☷</div>
+                    <div>
+                        <p>Total Listings</p>
+                        <h2>06</h2>
+                    </div>
+                </div>
+
+                <div class="listing-stat-card">
+                    <div class="listing-stat-icon">◉</div>
+                    <div>
+                        <p>Active Bids</p>
+                        <h2>04</h2>
+                    </div>
+                </div>
+
+                <div class="listing-stat-card">
+                    <div class="listing-stat-icon">✓</div>
+                    <div>
+                        <p>Completed</p>
+                        <h2>02</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="listing-filter-card">
+
+                <div class="listing-search">
+                    <span>⌕</span>
+                    <input type="text" id="searchBid"
+                           placeholder="Search by item name or Bid ID...">
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Vehicles">Vehicles</option>
+                    <option value="Equipment">Equipment</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Open">Open</option>
+                    <option value="Closing Soon">Closing Soon</option>
+                    <option value="Closed">Closed</option>
+                </select>
+
+            </div>
+
+            <!-- BID TABLE -->
+            <div class="listing-table-card">
+
+                <div class="listing-table-heading">
+                    <div>
+                        <h2>Bid Opportunities</h2>
+                        <p>Available bidding items and their current status.</p>
+                    </div>
+                    <span id="listingCount">Showing 6 listings</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="listing-table">
+                        <thead>
+                            <tr>
+                                <th>Bid ID</th>
+                                <th>Item Details</th>
+                                <th>Category</th>
+                                <th>Starting Price</th>
+                                <th>Current Bid</th>
+                                <th>Closing Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bidTableBody">
+
+                            <tr data-category="Electronics" data-status="Open">
+                                <td>BP-101</td>
+                                <td><strong>Office Equipment Package</strong></td>
+                                <td>Electronics</td>
+                                <td>₹10,000</td>
+                                <td>₹15,000</td>
+                                <td>20 Dec 2026</td>
+                                <td><span class="listing-status open">Open</span></td>
+                                <td><a href="place-bid.html" class="table-action">Place Bid</a></td>
+                            </tr>
+
+                            <tr data-category="Furniture" data-status="Open">
+                                <td>BP-102</td>
+                                <td><strong>Office Furniture Set</strong></td>
+                                <td>Furniture</td>
+                                <td>₹8,000</td>
+                                <td>₹11,000</td>
+                                <td>22 Dec 2026</td>
+                                <td><span class="listing-status open">Open</span></td>
+                                <td><a href="place-bid.html" class="table-action">Place Bid</a></td>
+                            </tr>
+
+                            <tr data-category="Vehicles" data-status="Closing Soon">
+                                <td>BP-103</td>
+                                <td><strong>Commercial Vehicle</strong></td>
+                                <td>Vehicles</td>
+                                <td>₹2,00,000</td>
+                                <td>₹2,45,000</td>
+                                <td>12 Dec 2026</td>
+                                <td><span class="listing-status closing">Closing Soon</span></td>
+                                <td><a href="place-bid.html" class="table-action">Place Bid</a></td>
+                            </tr>
+
+                            <tr data-category="Equipment" data-status="Open">
+                                <td>BP-104</td>
+                                <td><strong>Industrial Equipment</strong></td>
+                                <td>Equipment</td>
+                                <td>₹25,000</td>
+                                <td>₹32,000</td>
+                                <td>25 Dec 2026</td>
+                                <td><span class="listing-status open">Open</span></td>
+                                <td><a href="place-bid.html" class="table-action">Place Bid</a></td>
+                            </tr>
+
+                            <tr data-category="Electronics" data-status="Closed">
+                                <td>BP-105</td>
+                                <td><strong>Computer Systems</strong></td>
+                                <td>Electronics</td>
+                                <td>₹18,000</td>
+                                <td>₹23,000</td>
+                                <td>05 Dec 2026</td>
+                                <td><span class="listing-status closed">Closed</span></td>
+                                <td><span class="closed-action">Closed</span></td>
+                            </tr>
+
+                            <tr data-category="Furniture" data-status="Closed">
+                                <td>BP-106</td>
+                                <td><strong>Conference Table Set</strong></td>
+                                <td>Furniture</td>
+                                <td>₹12,000</td>
+                                <td>₹16,000</td>
+                                <td>02 Dec 2026</td>
+                                <td><span class="listing-status closed">Closed</span></td>
+                                <td><span class="closed-action">Closed</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="noBidsFound" class="no-bids-found" hidden>
+                    No matching bids found.
+                </p>
+
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="listing-info">
+                <span>ℹ</span>
+                <p>Review the item details, current bid and closing date before participating. Only open bids can receive new bids.</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+    // Current date
+    const dateElement = document.getElementById("currentDate");
+
+    if (dateElement) {
+        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // Search and filters
+    const searchInput = document.getElementById("searchBid");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const bidRows = document.querySelectorAll("#bidTableBody tr");
+    const listingCount = document.getElementById("listingCount");
+    const noBidsFound = document.getElementById("noBidsFound");
+
+    function filterBids() {
+        const searchValue = searchInput.value.toLowerCase();
+        const categoryValue = categoryFilter.value;
+        const statusValue = statusFilter.value;
+
+        let visibleCount = 0;
+
+        bidRows.forEach(function(row) {
+            const text = row.textContent.toLowerCase();
+            const category = row.dataset.category;
+            const status = row.dataset.status;
+
+            const matchesSearch = text.includes(searchValue);
+            const matchesCategory =
+                categoryValue === "all" || category === categoryValue;
+            const matchesStatus =
+                statusValue === "all" || status === statusValue;
+
+            const showRow =
+                matchesSearch && matchesCategory && matchesStatus;
+
+            row.style.display = showRow ? "" : "none";
+
+            if (showRow) {
+                visibleCount++;
+            }
+        });
+
+        listingCount.textContent = "Showing " + visibleCount + " listings";
+        noBidsFound.hidden = visibleCount !== 0;
+    }
+
+    searchInput.addEventListener("input", filterBids);
+    categoryFilter.addEventListener("change", filterBids);
+    statusFilter.addEventListener("change", filterBids);
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

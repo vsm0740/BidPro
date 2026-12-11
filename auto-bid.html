@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-Bid Settings | BidPro</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="simple-page feature-page">
+<a class="back-link" href="index.html">← Dashboard</a><p class="eyebrow">BID MANAGEMENT</p><h1>Auto-Bid Settings</h1>
+<p class="feature-intro">Save your preferred maximum amount and increment for planning your bids.</p>
+<form id="autoBidForm" class="feature-form">
+<label class="switch-row" for="autoEnabled"><input type="checkbox" id="autoEnabled"> <span><strong>Enable auto-bid preference</strong><small>Turn this preference on or off.</small></span></label>
+<label for="autoMax">Maximum bid amount (₹)</label><input id="autoMax" type="number" min="1" placeholder="Enter maximum amount" required>
+<label for="autoIncrement">Bid increment (₹)</label><input id="autoIncrement" type="number" min="1" value="500" required>
+<button type="submit" class="primary-button">Save Settings</button></form>
+<div class="note"><strong>Demo information</strong><p>This page only saves your preferred settings. It does not place bids automatically. You must review and submit each bid yourself.</p></div>
+</main><script src="js/auth.js"></script><script src="js/app.js"></script></body></html>

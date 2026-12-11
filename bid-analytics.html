@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid Analytics | BidPro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <h2>BidPro</h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html" class="menu-link"><span>▦</span> Dashboard</a>
+            <a href="place-bid.html" class="menu-link"><span>＋</span> Place Bid</a>
+            <a href="bid-listing.html" class="menu-link"><span>☷</span> Bid Listing</a>
+            <a href="bid-tracking.html" class="menu-link"><span>◷</span> Bid Tracking</a>
+            <a href="bid-history.html" class="menu-link"><span>◴</span> Bid History</a>
+            <a href="bid-analytics.html" class="menu-link active"><span>▥</span> Bid Analytics</a>
+            <a href="reports.html" class="menu-link"><span>▤</span> Reports</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h3>Need Help?</h3>
+                <p>Our support team is here to help you.</p>
+                <a href="index.html">Contact support →</a>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h2>Bid Analytics</h2>
+                    <p>Understand your bidding performance.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+
+                <div class="notification-icon">♧</div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">G</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>BidPro Member</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Analytics Overview</h1>
+                    <p>Monitor bidding trends and performance statistics.</p>
+                </div>
+
+                <select id="analyticsPeriod" class="analytics-period">
+                    <option value="month">This Month</option>
+                    <option value="year">This Year</option>
+                </select>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="analytics-stats">
+
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-icon">☷</div>
+                    <p>Total Bids</p>
+                    <h2 id="totalBids">48</h2>
+                    <small>Overall bidding activity</small>
+                </div>
+
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-icon">✓</div>
+                    <p>Successful Bids</p>
+                    <h2 id="successfulBids">18</h2>
+                    <small>Successfully completed</small>
+                </div>
+
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-icon">◷</div>
+                    <p>Active Bids</p>
+                    <h2 id="activeBids">12</h2>
+                    <small>Currently in progress</small>
+                </div>
+
+                <div class="analytics-stat-card">
+                    <div class="analytics-stat-icon">₹</div>
+                    <p>Total Bid Value</p>
+                    <h2 id="totalBidValue">₹4.8L</h2>
+                    <small>Combined bid value</small>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="analytics-chart-grid">
+
+                <div class="analytics-card">
+                    <div class="analytics-card-heading">
+                        <div>
+                            <h2>Bidding Activity</h2>
+                            <p>Monthly bidding overview</p>
+                        </div>
+                        <span class="analytics-label">Activity</span>
+                    </div>
+
+                    <div class="bar-chart" id="activityChart">
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:45%"></div>
+                            <span>Jan</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:65%"></div>
+                            <span>Feb</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:55%"></div>
+                            <span>Mar</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:80%"></div>
+                            <span>Apr</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:70%"></div>
+                            <span>May</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar" style="height:95%"></div>
+                            <span>Jun</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="analytics-card">
+                    <div class="analytics-card-heading">
+                        <div>
+                            <h2>Bid Status Distribution</h2>
+                            <p>Overview of bid results</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-chart-area">
+
+                        <div class="donut-chart">
+                            <div class="donut-center">
+                                <strong>48</strong>
+                                <span>Total Bids</span>
+                            </div>
+                        </div>
+
+                        <div class="donut-legend">
+                            <div>
+                                <span class="legend-dot green"></span>
+                                Successful <strong>18</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot light-green"></span>
+                                Active <strong>12</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot yellow"></span>
+                                Pending <strong>10</strong>
+                            </div>
+
+                            <div>
+                                <span class="legend-dot red"></span>
+                                Unsuccessful <strong>8</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CATEGORY PERFORMANCE -->
+            <div class="analytics-card category-analytics">
+
+                <div class="analytics-card-heading">
+                    <div>
+                        <h2>Category-wise Performance</h2>
+                        <p>Distribution of bids across categories</p>
+                    </div>
+                </div>
+
+                <div class="category-row">
+                    <div class="category-info">
+                        <strong>Electronics</strong>
+                        <span>16 bids</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="category-row">
+                    <div class="category-info">
+                        <strong>Furniture</strong>
+                        <span>12 bids</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:60%"></div>
+                    </div>
+                </div>
+
+                <div class="category-row">
+                    <div class="category-info">
+                        <strong>Vehicles</strong>
+                        <span>8 bids</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:40%"></div>
+                    </div>
+                </div>
+
+                <div class="category-row">
+                    <div class="category-info">
+                        <strong>Equipment</strong>
+                        <span>12 bids</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:60%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INSIGHTS -->
+            <div class="analytics-insights">
+
+                <h2>Performance Insights</h2>
+
+                <div class="insight-grid">
+
+                    <div class="insight-item">
+                        <span>📈</span>
+                        <div>
+                            <strong>Highest Activity</strong>
+                            <p>June recorded the highest bidding activity in this sample.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-item">
+                        <span>🏆</span>
+                        <div>
+                            <strong>Successful Bids</strong>
+                            <p>18 bids have been marked as successful in this sample.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-item">
+                        <span>📊</span>
+                        <div>
+                            <strong>Popular Category</strong>
+                            <p>Electronics has the highest number of bids.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+    // Current date
+    const dateElement = document.getElementById("currentDate");
+
+    if (dateElement) {
+        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // Sample analytics period switch
+    const analyticsPeriod = document.getElementById("analyticsPeriod");
+
+    analyticsPeriod.addEventListener("change", function () {
+
+        const isYear = this.value === "year";
+
+        document.getElementById("totalBids").textContent =
+            isYear ? "320" : "48";
+
+        document.getElementById("successfulBids").textContent =
+            isYear ? "115" : "18";
+
+        document.getElementById("activeBids").textContent =
+            isYear ? "42" : "12";
+
+        document.getElementById("totalBidValue").textContent =
+            isYear ? "₹28.5L" : "₹4.8L";
+
+    });
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

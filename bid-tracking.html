@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid Tracking | BidPro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <h2>BidPro</h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html" class="menu-link"><span>▦</span> Dashboard</a>
+            <a href="place-bid.html" class="menu-link"><span>＋</span> Place Bid</a>
+            <a href="bid-listing.html" class="menu-link"><span>☷</span> Bid Listing</a>
+            <a href="bid-tracking.html" class="menu-link active"><span>◷</span> Bid Tracking</a>
+            <a href="bid-history.html" class="menu-link"><span>◴</span> Bid History</a>
+            <a href="bid-analytics.html" class="menu-link"><span>▥</span> Bid Analytics</a>
+            <a href="reports.html" class="menu-link"><span>▤</span> Reports</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h3>Need Help?</h3>
+                <p>Our support team is here to help you.</p>
+                <a href="index.html">Contact support →</a>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h2>Bid Tracking</h2>
+                    <p>Monitor your submitted bids and their progress.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+
+                <div class="notification-icon">♧</div>
+
+                <div class="user-profile">
+                    <div class="user-avatar">G</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>BidPro Member</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+                <div>
+                    <h1>Track Your Bids</h1>
+                    <p>Keep track of your bidding activity and current results.</p>
+                </div>
+
+                <a href="bid-listing.html" class="tracking-primary-btn">
+                    + Explore Bids
+                </a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="tracking-stats">
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">☷</div>
+                    <div>
+                        <p>Total Submitted</p>
+                        <h2>08</h2>
+                        <small>All submitted bids</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">◷</div>
+                    <div>
+                        <p>Active Bids</p>
+                        <h2>04</h2>
+                        <small>Currently in progress</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">✓</div>
+                    <div>
+                        <p>Leading Bids</p>
+                        <h2>02</h2>
+                        <small>Currently highest</small>
+                    </div>
+                </div>
+
+                <div class="tracking-stat-card">
+                    <div class="tracking-icon">★</div>
+                    <div>
+                        <p>Won Bids</p>
+                        <h2>02</h2>
+                        <small>Successfully completed</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TRACKING TABLE -->
+            <div class="tracking-table-card">
+
+                <div class="tracking-table-heading">
+                    <div>
+                        <h2>My Submitted Bids</h2>
+                        <p>Track the status of each submitted bid.</p>
+                    </div>
+
+                    <span id="trackingCount">Showing 6 bids</span>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="tracking-filters">
+
+                    <div class="tracking-search">
+                        <span>⌕</span>
+                        <input type="text" id="trackingSearch"
+                               placeholder="Search by item name or Bid ID...">
+                    </div>
+
+                    <select id="trackingStatus">
+                        <option value="all">All Status</option>
+                        <option value="Leading">Leading</option>
+                        <option value="Outbid">Outbid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Won">Won</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="tracking-table">
+
+                        <thead>
+                            <tr>
+                                <th>Bid ID</th>
+                                <th>Item Name</th>
+                                <th>My Bid Amount</th>
+                                <th>Current Highest Bid</th>
+                                <th>Last Updated</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="trackingTableBody">
+
+                            <tr data-status="Leading">
+                                <td>BP-101</td>
+                                <td><strong>Office Equipment Package</strong></td>
+                                <td>₹15,500</td>
+                                <td>₹15,500</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="tracking-status leading">Leading</span></td>
+                                <td><a href="bid-listing.html" class="tracking-view">View</a></td>
+                            </tr>
+
+                            <tr data-status="Outbid">
+                                <td>BP-102</td>
+                                <td><strong>Office Furniture Set</strong></td>
+                                <td>₹10,000</td>
+                                <td>₹11,000</td>
+                                <td>09 Dec 2026</td>
+                                <td><span class="tracking-status outbid">Outbid</span></td>
+                                <td><a href="place-bid.html" class="tracking-view">Re-bid</a></td>
+                            </tr>
+
+                            <tr data-status="Pending">
+                                <td>BP-103</td>
+                                <td><strong>Commercial Vehicle</strong></td>
+                                <td>₹2,45,000</td>
+                                <td>₹2,45,000</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="tracking-status pending">Pending</span></td>
+                                <td><a href="bid-listing.html" class="tracking-view">View</a></td>
+                            </tr>
+
+                            <tr data-status="Leading">
+                                <td>BP-104</td>
+                                <td><strong>Industrial Equipment</strong></td>
+                                <td>₹32,500</td>
+                                <td>₹32,500</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="tracking-status leading">Leading</span></td>
+                                <td><a href="bid-listing.html" class="tracking-view">View</a></td>
+                            </tr>
+
+                            <tr data-status="Won">
+                                <td>BP-105</td>
+                                <td><strong>Computer Systems</strong></td>
+                                <td>₹23,000</td>
+                                <td>₹23,000</td>
+                                <td>05 Dec 2026</td>
+                                <td><span class="tracking-status won">Won</span></td>
+                                <td><span class="tracking-completed">Completed</span></td>
+                            </tr>
+
+                            <tr data-status="Won">
+                                <td>BP-106</td>
+                                <td><strong>Conference Table Set</strong></td>
+                                <td>₹16,000</td>
+                                <td>₹16,000</td>
+                                <td>02 Dec 2026</td>
+                                <td><span class="tracking-status won">Won</span></td>
+                                <td><span class="tracking-completed">Completed</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="trackingNoResults" class="tracking-no-results" hidden>
+                    No matching bids found.
+                </p>
+
+            </div>
+
+            <!-- STATUS INFORMATION -->
+            <div class="tracking-info-card">
+                <h2>Understanding Bid Status</h2>
+
+                <div class="tracking-status-info">
+                    <div>
+                        <span class="tracking-status leading">Leading</span>
+                        <p>Your bid is currently the highest.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status outbid">Outbid</span>
+                        <p>Another participant has placed a higher bid.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status pending">Pending</span>
+                        <p>Your bid is awaiting confirmation or review.</p>
+                    </div>
+
+                    <div>
+                        <span class="tracking-status won">Won</span>
+                        <p>You have successfully won the bid.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="js/script.js"></script>
+
+<script>
+    // Current date
+    const dateElement = document.getElementById("currentDate");
+
+    if (dateElement) {
+        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    // Search and status filter
+    const trackingSearch = document.getElementById("trackingSearch");
+    const trackingStatus = document.getElementById("trackingStatus");
+    const trackingRows = document.querySelectorAll("#trackingTableBody tr");
+    const trackingCount = document.getElementById("trackingCount");
+    const trackingNoResults = document.getElementById("trackingNoResults");
+
+    function filterTrackingBids() {
+
+        const searchValue = trackingSearch.value.toLowerCase();
+        const statusValue = trackingStatus.value;
+
+        let visibleCount = 0;
+
+        trackingRows.forEach(function(row) {
+
+            const rowText = row.textContent.toLowerCase();
+            const rowStatus = row.dataset.status;
+
+            const matchesSearch = rowText.includes(searchValue);
+
+            const matchesStatus =
+                statusValue === "all" || rowStatus === statusValue;
+
+            const showRow = matchesSearch && matchesStatus;
+
+            row.style.display = showRow ? "" : "none";
+
+            if (showRow) {
+                visibleCount++;
+            }
+
+        });
+
+        trackingCount.textContent = "Showing " + visibleCount + " bids";
+        trackingNoResults.hidden = visibleCount !== 0;
+    }
+
+    trackingSearch.addEventListener("input", filterTrackingBids);
+    trackingStatus.addEventListener("change", filterTrackingBids);
+
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

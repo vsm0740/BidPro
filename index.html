@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidPro - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">B</span>
+            <span>Bid<span class="brand-light">Pro</span></span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="place-bid.html" class="nav-link">
+                <span class="nav-icon">＋</span>
+                Place Bid
+            </a>
+
+            <a href="bid-listing.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Bid Listing
+            </a>
+
+            <a href="bid-tracking.html" class="nav-link">
+                <span class="nav-icon">◎</span>
+                Bid Tracking
+            </a>
+
+            <a href="bid-history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                Bid History
+            </a>
+        </nav>
+
+        <p class="sidebar-label tools-label">ANALYSIS</p>
+
+        <nav class="side-nav">
+            <a href="bid-analytics.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Bid Analytics
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <strong>Need help?</strong>
+                <p>Have questions? Our support team is here to help.</p>
+                <button class="support-link" onclick="openSupport()">
+                    Contact Support →
+                </button>
+            </div>
+
+            <a href="#" class="nav-link logout-link">
+                <span class="nav-icon">⇥</span>
+                Logout
+            </a>
+
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"
+         onclick="closeMenu()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="openMenu()">☰</button>
+
+                <div>
+                    <p class="eyebrow">BIDPRO WORKSPACE</p>
+                    <h1>Dashboard</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-chip">
+                    <span>▦</span>
+                    <span>Dashboard Overview</span>
+                </div>
+
+                <button class="icon-button notification-button"
+                        aria-label="Notifications">
+                    ♧
+                    <i></i>
+                </button>
+
+               
+                    <a href="login.html" class="profile" style="text-decoration: none; color: inherit; cursor: pointer;">
+    <div class="avatar">G</div>
+    <div class="profile-info">
+        <strong>Guest User</strong>
+        <span>Guest Account</span>
+    </div>
+</a>
+
+                   
+
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- WELCOME -->
+            <div class="welcome-row">
+
+                <div>
+                   <h2 id="welcomeMessage">Welcome back, Guest User!</h2>
+                    <p>Here's what's happening with your bids today.</p>
+                </div>
+
+                <a href="place-bid.html" class="primary-button">
+                    + Place New Bid
+                </a>
+
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon green-icon">▤</span>
+                        <span class="stat-trend positive">+12.5%</span>
+                    </div>
+                    <p class="stat-label">Total Bids</p>
+                    <h3>128</h3>
+                    <p class="stat-foot">Compared to last month</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon mint-icon">✓</span>
+                        <span class="stat-trend positive">+8.2%</span>
+                    </div>
+                    <p class="stat-label">Winning Bids</p>
+                    <h3>48</h3>
+                    <p class="stat-foot">Successful bids</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon gold-icon">◷</span>
+                        <span class="stat-trend neutral">Active</span>
+                    </div>
+                    <p class="stat-label">Active Bids</p>
+                    <h3>16</h3>
+                    <p class="stat-foot">Currently in progress</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon purple-icon">₹</span>
+                        <span class="stat-trend positive">+5.4%</span>
+                    </div>
+                    <p class="stat-label">Total Bid Value</p>
+                    <h3>₹8.5L</h3>
+                    <p class="stat-foot">Overall bid value</p>
+                </div>
+
+            </div>
+
+            <!-- CHARTS -->
+            <div class="content-grid">
+
+                <!-- MONTHLY BID ACTIVITY -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Bid Activity</h3>
+                            <p>Overview of your monthly bidding activity</p>
+                        </div>
+
+                        <select aria-label="Select period">
+                            <option>Last 6 months</option>
+                            <option>Last 3 months</option>
+                            <option>This year</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-summary">
+                        <strong>128</strong>
+                        <span>Total bids placed</span>
+                    </div>
+
+                    <div class="chart">
+
+                        <div class="chart-y-labels">
+                            <span>40</span>
+                            <span>30</span>
+                            <span>20</span>
+                            <span>10</span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-bars">
+                            <div class="chart-column">
+                                <div class="bar" style="height:45%"></div>
+                                <span>Jul</span>
+                            </div>
+
+                            <div class="chart-column">
+                                <div class="bar" style="height:65%"></div>
+                                <span>Aug</span>
+                            </div>
+
+                            <div class="chart-column">
+                                <div class="bar" style="height:55%"></div>
+                                <span>Sep</span>
+                            </div>
+
+                            <div class="chart-column">
+                                <div class="bar" style="height:78%"></div>
+                                <span>Oct</span>
+                            </div>
+
+                            <div class="chart-column">
+                                <div class="bar" style="height:60%"></div>
+                                <span>Nov</span>
+                            </div>
+
+                            <div class="chart-column">
+                                <div class="bar bar-highlight"
+                                     style="height:90%"></div>
+                                <span>Dec</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- BID STATUS -->
+                <div class="panel status-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Bid Status</h3>
+                            <p>Distribution of your bids</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-wrap">
+                        <div class="donut">
+                            <div class="donut-center">
+                                <strong>128</strong>
+                                <span>Total Bids</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+
+                        <div>
+                            <span class="legend-dot dot-winning"></span>
+                            Winning
+                            <strong>48</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot dot-outbid"></span>
+                            Outbid
+                            <strong>32</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot dot-pending"></span>
+                            Pending
+                            <strong>28</strong>
+                        </div>
+
+                        <div>
+                            <span class="legend-dot dot-lost"></span>
+                            Lost
+                            <strong>20</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT BIDS AND ENDING AUCTIONS -->
+            <div class="bottom-grid">
+
+                <!-- RECENT BIDS -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Bids</h3>
+                            <p>Your latest bidding activities</p>
+                        </div>
+
+                        <a href="bid-history.html" class="text-link">
+                            View All →
+                        </a>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>BID ID</th>
+                                    <th>AMOUNT</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="item-cell">
+                                            <span class="item-thumb laptop">▣</span>
+                                            <span>
+                                                <strong>Laptop Package</strong>
+                                                <small>Electronics</small>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>BP1024</td>
+                                    <td>₹45,000</td>
+                                    <td>10 Dec 2026</td>
+                                    <td><span class="status-pill winning">Winning</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="item-cell">
+                                            <span class="item-thumb camera">▧</span>
+                                            <span>
+                                                <strong>Camera Equipment</strong>
+                                                <small>Photography</small>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>BP1025</td>
+                                    <td>₹28,500</td>
+                                    <td>09 Dec 2026</td>
+                                    <td><span class="status-pill outbid">Outbid</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="item-cell">
+                                            <span class="item-thumb watch">◷</span>
+                                            <span>
+                                                <strong>Smart Watch</strong>
+                                                <small>Accessories</small>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>BP1026</td>
+                                    <td>₹12,000</td>
+                                    <td>08 Dec 2026</td>
+                                    <td><span class="status-pill pending">Pending</span></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- ENDING AUCTIONS -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Ending Soon</h3>
+                            <p>Auctions closing shortly</p>
+                        </div>
+
+                        <a href="bid-listing.html" class="text-link">
+                            View All →
+                        </a>
+                    </div>
+
+                    <div class="auction-item">
+
+                        <div class="auction-image laptop-image">▣</div>
+
+                        <div class="auction-details">
+                            <strong>Office Laptop Set</strong>
+                            <span>Current bid: ₹32,000</span>
+                            <small class="countdown">Closing soon</small>
+                        </div>
+
+                        <a href="place-bid.html" class="bid-now">Bid Now</a>
+
+                    </div>
+
+                    <div class="auction-item">
+
+                        <div class="auction-image camera-image">▧</div>
+
+                        <div class="auction-details">
+                            <strong>DSLR Camera</strong>
+                            <span>Current bid: ₹18,500</span>
+                            <small class="countdown">Closing soon</small>
+                        </div>
+
+                        <a href="place-bid.html" class="bid-now">Bid Now</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>© 2026 BidPro. All rights reserved.</span>
+                <span>Smart Bidding. Better Decisions.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- SUPPORT POPUP -->
+<div class="support-overlay" id="supportOverlay"
+     onclick="closeSupportOutside(event)">
+
+    <div class="support-modal">
+
+        <button class="support-close" onclick="closeSupport()">×</button>
+
+        <div class="help-icon">?</div>
+
+        <h2>How can we help you?</h2>
+        <p>Find answers to common questions about using BidPro.</p>
+
+        <div class="faq-item">
+            <strong>How can I place a bid?</strong>
+            <p>Open Place Bid, enter your bid amount and submit your bid.</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>Where can I track my bids?</strong>
+            <p>Visit the Bid Tracking section to view your current bid status.</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>Where can I view previous bids?</strong>
+            <p>Open Bid History to see your previous bidding activities.</p>
+        </div>
+
+        <div class="support-contact">
+            <strong>Still need assistance?</strong>
+            <p>Please contact the BidPro support team for further help.</p>
+            <button class="primary-button" onclick="showSupportMessage()">
+                Contact Support
+            </button>
+            <p id="supportMessage" style="display:none;">
+                Thank you for reaching out! Support contact will be available soon.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function openMenu() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebarOverlay").classList.add("show");
+    }
+
+    function closeMenu() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("show");
+    }
+
+    function openSupport() {
+        document.getElementById("supportOverlay").classList.add("show");
+    }
+
+    function closeSupport() {
+        document.getElementById("supportOverlay").classList.remove("show");
+    }
+
+    function closeSupportOutside(event) {
+        if (event.target.id === "supportOverlay") {
+            closeSupport();
+        }
+    }
+
+    function showSupportMessage() {
+        document.getElementById("supportMessage").style.display = "block";
+    }
+</script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

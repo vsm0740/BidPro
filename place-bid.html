@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Bid | BidPro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <h2>BidPro</h2>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html" class="menu-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="place-bid.html" class="menu-link active">
+                <span>＋</span> Place Bid
+            </a>
+
+            <a href="bid-listing.html" class="menu-link">
+                <span>☷</span> Bid Listing
+            </a>
+
+            <a href="bid-tracking.html" class="menu-link">
+                <span>◷</span> Bid Tracking
+            </a>
+
+            <a href="bid-history.html" class="menu-link">
+                <span>◴</span> Bid History
+            </a>
+
+            <a href="bid-analytics.html" class="menu-link">
+                <span>▥</span> Bid Analytics
+            </a>
+
+            <a href="reports.html" class="menu-link">
+                <span>▤</span> Reports
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h3>Need Help?</h3>
+                <p>Our support team is here to help you.</p>
+                <a href="index.html">Contact support →</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h2>Place a Bid</h2>
+                    <p>Submit your bid for available opportunities.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+                <div class="notification-icon">♧</div>
+                <div class="user-profile">
+                    <div class="user-avatar">G</div>
+                    <div>
+                        <strong>Guest User</strong>
+                        <small>BidPro Member</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Submit Your Bid</h1>
+                    <p>Enter your bidding details carefully before submission.</p>
+                </div>
+                <span class="status-badge status-open">● Bidding Open</span>
+            </div>
+
+            <div class="place-bid-layout">
+
+                <!-- ITEM DETAILS -->
+                <div class="bid-item-card">
+                    <div class="bid-item-image">
+                        <span>📦</span>
+                    </div>
+
+                    <div class="bid-item-info">
+                        <span class="item-category">Electronics</span>
+                        <h2>Office Equipment Package</h2>
+                        <p>High-quality office equipment package available for bidding.</p>
+
+                        <div class="item-details-grid">
+                            <div>
+                                <small>Bid ID</small>
+                                <strong>BP-2026-101</strong>
+                            </div>
+                            <div>
+                                <small>Category</small>
+                                <strong>Electronics</strong>
+                            </div>
+                            <div>
+                                <small>Starting Price</small>
+                                <strong>₹10,000</strong>
+                            </div>
+                            <div>
+                                <small>Minimum Increment</small>
+                                <strong>₹500</strong>
+                            </div>
+                        </div>
+
+                        <div class="current-bid-box">
+                            <div>
+                                <small>Current Highest Bid</small>
+                                <h2>₹15,000</h2>
+                            </div>
+                            <div class="bid-live-label">Live Bid</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BID FORM -->
+                <div class="bid-form-card">
+                    <div class="section-title">
+                        <h2>Enter Your Bid</h2>
+                        <p>Place a competitive bid for this item.</p>
+                    </div>
+
+                    <form id="placeBidForm">
+
+                        <label for="bidderName">Your Name</label>
+                        <input type="text" id="bidderName"
+                               placeholder="Enter your name" required>
+
+                        <label for="bidAmount">Your Bid Amount (₹)</label>
+                        <input type="number" id="bidAmount"
+                               placeholder="Minimum ₹15,500"
+                               min="15500" step="500" required>
+
+                        <div class="increment-note">
+                            <span>ℹ</span>
+                            Minimum bid must be ₹15,500 or higher.
+                        </div>
+
+                        <div class="bid-summary">
+                            <div>
+                                <span>Current Highest Bid</span>
+                                <strong>₹15,000</strong>
+                            </div>
+                            <div>
+                                <span>Minimum Increment</span>
+                                <strong>₹500</strong>
+                            </div>
+                            <div class="summary-total">
+                                <span>Your Bid</span>
+                                <strong id="summaryAmount">₹0</strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-button bid-submit-btn">
+                            Submit Bid →
+                        </button>
+
+                        <p class="form-note">
+                            Please review your bid amount before submitting.
+                        </p>
+
+                        <div id="bidMessage" class="bid-message"></div>
+
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- GUIDELINES -->
+            <div class="guidelines-card">
+                <h2>📋 Bidding Guidelines</h2>
+                <div class="guidelines-grid">
+                    <div>
+                        <strong>01. Check Details</strong>
+                        <p>Review the item information before placing a bid.</p>
+                    </div>
+                    <div>
+                        <strong>02. Minimum Increment</strong>
+                        <p>Your bid must meet the minimum increment requirement.</p>
+                    </div>
+                    <div>
+                        <strong>03. Review Your Bid</strong>
+                        <p>Verify your entered amount before submitting.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="js/script.js"></script>
+
+
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
